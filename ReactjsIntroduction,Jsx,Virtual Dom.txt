@@ -1,0 +1,240 @@
+REACTJS
+=======
+1.React js is a javascript library used to build rich user interface.
+2.library is a collection of codes.
+3.facebook introduced this react in 2011 by jordan walke.
+4.react was made open source on 2013.
+5.Intitially react implemented in news feed feature of facebook.
+6.React js applications are faster because of "virtual DOM(VDOM)".
+7.React follows component based architecture.
+8.React follows unidirectional data flow.
+9.React js first version was v0.3.0, released on May 29, 2013.
+10.React js current version React 19.1.0.
+
+
+Advantages of React js
+=======================
+1.rich user interface.
+2.code reusability
+3.code stability :- without affecting the whole application we can make some changes to components.
+4.large development community.
+5.react optimize the code.
+6.react is used to develop single page applications.
+7.react JSX increase the performance efficiency of react application.
+
+
+single page application
+=======================
+1.an application will be having a single html file.
+2.modern approach.
+3.there will be no reloading of the web pages.
+4.faster in performance
+ ex : gmail , netflix  , swiggy ,etc...
+
+
+multi page application
+======================
+1.an applications will be having multiple html files.
+2.traditional approach.
+3.there will be reloading of the webpage .
+4.slower compare to spa.
+ex: amazon , flipkart etc...
+
+Folder structure
+================
+projectname
+   node modules
+  >public
+  >src
+  .gitingnore
+   eslint.config.js
+ <>index.html
+  package-lock.json
+  package.json
+  README.md
+  vite.config.js
+
+public
+=======
+1.Holds static files like index.html, images, icons, etc.
+2.These files are not processed by Webpack.
+3.The index.html file is the main HTML page of your app.
+
+src
+====
+1.This is where all your React code goes.
+2.Includes JavaScript files, CSS files, components, and logic for your app.
+
+package.json
+=============
+1.Keeps information about the project: name, version, author, etc.
+2.Lists all dependencies (packages your app uses).
+3.Contains scripts to run or build the app.
+
+package-lock.json
+=================
+1.Locks the exact versions of installed packages.
+2.Makes sure everyone on the team uses the same package versions.
+3.Helps avoid errors from version differences.
+
+
+What is npm (Node Package Manager)?
+====================================
+1.A tool used to install and manage packages (modules).
+2.Lets you use ready-made code (like React) in your own project.
+
+Example: npm install react adds React to your project.
+
+steps to develop React js application
+=======================================
+1. npm create vite @latest
+2. select framework React
+3. select variant javasript
+4. cd projectname
+5. npm install
+6. npm run dev
+
+JSX elements
+============
+1.JSX stands for Javascript and xml.
+2.JSX is a javascript syntax extension which used to write HTML-like markup in reactjs.
+ ex:  <h1></h1> , <img/> , <audio></audio> , <div></div> etc...
+
+3.JSX is not belongs to react but it is recommended to use in react.
+4.JSX concise code.
+5.JSX allows us to write attribute similar to html but we have to write some of the attributes in camelCase letters.
+        ex:  className , htmlFor etc...
+
+
+actual way of creating elements in react js
+============================================
+1.to create elements in react we have a method called as 
+        - React.createElement(tagName , {id:"demo"}/null ,content/children);
+
+        ex:-  let element = React.createElement("div" , {id:"demo"} , 
+    React.createElement("h1",null,"Header"),
+    React.createElement("p" , null,"Para")
+);
+
+JSX way to write elements
+=========================
+<div id="demo">
+    <h1>Hello world!!!</h1>
+    <p>para</p>
+</div>
+
+
+Rules of JSX
+=============
+1.Every JSX element irrespective of paired or unpaired tag every tag must be closed.
+ex:  <h1></h1> , <img src="" />
+
+2.There should be wrapping of one parent element when multiple jsx elements used.
+ex:- <div>
+	<h1>Header</h1>
+	<p>para</p>
+    </div>
+
+JSX expression:
+================
+JSX expression is nothing but curly braces({}) inside which we can call variables , expressions.
+
+ex:-   let x = 100;
+        <h1>{x}</h1> , {100+100}
+
+
+
+App.jsx
+=======
+import React from "react";
+
+function App() {
+  const ele = React.createElement(
+    "div",
+    { id: "demo" },
+    React.createElement("h1", null, "Header text"),
+    React.createElement("p", null, "Paragraph text")
+  );
+
+  return ele;
+}
+
+export default App;
+
+
+index.html
+==========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+main.jsx
+=========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+===========================================================================================================================
+import React from "react";
+
+function App() {
+  let a=2;
+  let b=3;
+  return (
+    <div id="demo">
+      <h1>Header text</h1>
+      <p>Paragraph text</p>
+      <h2>{a+b}</h2>
+      <img  src="https://wallpapercave.com/wp/wp3978060.jpg" width="300px" height="300px"/>
+    </div>
+  );
+}
+
+export default App;
+==========================================================================================================================
+Virtual Dom
+===========
+1.Virtual Dom is a collection of updated Virtual Dom and replica of real Dom.
+2.The purpose of Virtual Dom is compare 1 by one element by using diffing algorthim and patching the updations from
+replica of Real Dom to Real Dom tree structure.
+3.The process of updating the RealDOM with virtualDOM is called as Reconciliation.
+4.Virtual Dom is present in react-dom library.
+
+
+advantages of VDOM
+===================
+
+1.improved performance
+2.cross-platform compatibility.
+3.it uses less memory consuption
+4.it is very easy to use.
+5.simplified development.
+
+difference between VDOM & Real DOM.
+===================================
+
+        VDOM 				        RDOM
+
+1.It represents virtual UI               1.It represents actual UI.
+2.DOM manipulation is easier in          2.DOM manipulation is costlier.
+	VDOM.
+3.consumes less memory                  3.consumes more memory.
+4.Updation is faster 			4.Updations are slower
+=============================================================================================================================

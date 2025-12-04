@@ -1,0 +1,329 @@
+Routing
+========
+1.Routing means navigation between one component to another component without reloading or refreshing the pages.
+2.React Router is a library for handling routing and navigation in React JS Applications. It allows you to create dynamic routes providing a seamless user experience by mapping various URLs to components. It enables navigation in single-page application (SPA) without refreshing the entire page.
+
+3.BrowserRouter: Uses the HTML5 history API to keep your UI in sync with the URL.
+4.Routes: A container for all your route definitions
+5.Route: Defines a single route with a path and the component to render.
+6.Link: Creates navigational links in your application.
+7.outlet :- The Outlet component in React Router DOM is a placeholder that allows child routes to be rendered within a parent route
+
+8. Routing is not a part of react.
+9. Routing in react is a third party library.
+
+10.npm install react-router-dom
+
+Write a react js app implement routing.
+
+
+1.npm install react-router-dom
+
+
+main.jsx
+---------
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+
+
+
+App.jsx
+-------
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import Home from './Home';
+import Login from './Login';
+import About from './About';
+
+function Header() {
+  return (
+    <u>
+      <li><Link to="/">Home</Link></li>
+      <li><Link to="/login">Login</Link></li>
+      <li><Link to="/about">About</Link></li>
+    </u>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+
+
+Home.jsx
+--------
+
+function Home()
+{
+    return(
+        <h1>This is Home page</h1>
+    )
+}
+
+export default Home
+
+
+Login.jsx
+---------
+
+function Login()
+{
+    return(
+        <h1>This is Login page</h1>
+    )
+}
+
+export default Login
+
+
+About.jsx
+---------
+
+function About()
+{
+    return(
+        <h1>This is About page</h1>
+    )
+}
+
+export default About
+
+
+index.html
+----------
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="./global.css"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+===============================================================================================================================================================================================================
+write a react js app to implement child routing and difference between link and anchor tag.
+
+
+main.jsx
+----------
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
+
+
+App.jsx
+---------
+import { BrowserRouter, Routes, Route, Link, Outlet } from 'react-router-dom';
+import Home from './Home';
+import Login from './Login';
+import About from './About';
+import User1, { Orders, Profile } from './User1';
+
+function Header() {
+  return (
+    <u>
+      <li><Link to="/">Home</Link></li>
+      <li><Link to="/login">Login</Link></li>
+      <li><a href="/about">About</a></li>
+      <li><Link to="/user">User</Link></li>
+    </u>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/user" element={<User1 />}>
+          <Route path="orders" element={<Orders />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+
+Home.jsx
+---------
+
+function Home()
+{
+    return(
+        <h1>This is Home page</h1>
+    )
+}
+
+export default Home
+
+
+Login.jsx
+----------
+
+function Login()
+{
+    return(
+        <h1>This is Login page</h1>
+    )
+}
+
+export default Login
+
+
+About.jsx
+---------
+
+function About()
+{
+    return(
+        <h1>This is About page</h1>
+    )
+}
+
+export default About
+
+
+User1.jsx
+---------
+import { Outlet, Link } from 'react-router-dom';
+
+function User1() {
+    return (
+        <div>
+            <h1>This is the User1 page</h1>
+            <nav>
+                <Link to="orders">
+                    <button>Go to Orders</button>
+                </Link>
+                <Link to="profile">
+                    <button>Go to Profile</button>
+                </Link>
+            </nav>
+            <Outlet />
+        </div>
+    );
+}
+
+function Orders() {
+    return (
+        <h1>This is the User1 Orders page</h1>
+    );
+}
+
+function Profile() {
+    return (
+        <h1>This is the User1 Profile page</h1>
+    );
+}
+
+// Named exports for Orders and Profile
+export { Orders, Profile };
+export default User1;
+
+
+index.html
+----------
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="stylesheet" href="./global.css"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+================================================================================================================================================================================================================
+write a react js app to implement error page.
+
+Note:previous same code...
+
+App.jsx
+-------
+import { BrowserRouter, Routes, Route, Link, Outlet } from 'react-router-dom';
+import Home from './Home';
+import Login from './Login';
+import About from './About';
+import User1, { Orders, Profile } from './User1';
+
+function Header() {
+  return (
+    <u>
+      <li><Link to="/">Home</Link></li>
+      <li><Link to="/login">Login</Link></li>
+      <li><a href="/about">About</a></li>
+      <li><Link to="/user">User</Link></li>
+    </u>
+  );
+}
+function ErrorPage()
+{
+  return(
+    <>
+       <h1>oops page not found</h1>
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/about" element={<About />} />
+       
+        <Route path="/user" element={<User1 />}>
+          <Route path="orders" element={<Orders />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+        <Route path="*" element={<ErrorPage />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+=========================================================================================================================

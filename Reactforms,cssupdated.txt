@@ -1,0 +1,517 @@
+Forms
+======
+1.Form is an integral part of any web application used to collect data from the users.
+2.There are two types of form in react js 
+    1.uncontrolled Forms
+    2.controlled forms
+
+1.uncontrolled forms
+=====================
+     1.uncontrolled form is similar to HTML form inputs.
+     2.The DOM itself handles the form data.
+     3.to access the data of a input field we use "ref".
+     4.We can use a "ref" to access the input field value of the form from the DOM.
+
+2.controlled forms
+===================
+     1.form inputs are controlled by state of an application.
+     2.to access the input values we use "onchange event"
+     3.we use value attribute to capture the data.
+
+
+1.write a react js app to implement controlled form by using class based components.
+
+index.html
+===========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+main.jsx
+=========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+createRoot(document.getElementById('root')).render(
+  
+    <App/>
+ 
+)
+
+
+App.jsx
+========
+import React, { Component } from 'react';
+
+class App extends Component {
+  state = {
+    username: '',
+    password: ''
+  };
+
+  handleChange = (e) => {
+    this.setState({ [e.target.name]: e.target.value });
+  };
+
+  handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(this.state); // Just logging the form data
+  };
+
+  render() {
+    return (
+      <>
+        <h1>This is App.jsx</h1>
+        <form onSubmit={this.handleSubmit}>
+          <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            value={this.state.username}
+            onChange={this.handleChange}
+          /><br/>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={this.state.password}
+            onChange={this.handleChange}
+          /><br/>
+          <button type="submit">Login</button>
+        </form>
+      </>
+    );
+  }
+}
+
+export default App;
+===========================================================================================================================
+
+
+2.write a react js app to implement controlled form by using function based components.
+
+index.html
+===========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+main.jsx
+=========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+createRoot(document.getElementById('root')).render(
+  
+    <App/>
+ 
+)
+
+
+App.jsx
+========
+import React, { useState } from 'react';
+
+function App() {
+  const [form, setForm] = useState({
+    username: '',
+    password: ''
+  });
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(form); // Logs username and password
+  };
+
+  return (
+    <>
+      <h1>This is App.jsx</h1>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          value={form.username}
+          onChange={handleChange}
+        /><br/>
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+        /><br/>
+        <button type="submit">Login</button>
+      </form>
+    </>
+  );
+}
+
+export default App;
+===========================================================================================================================
+3.write a react js app to implement uncontrolled form by using class based components.
+
+App.jsx
+-------
+import React, { Component, createRef } from 'react';
+
+class App extends Component {
+  constructor(props) {
+    super(props);
+    this.usernameRef = createRef();
+    this.passwordRef = createRef();
+  }
+
+  handleSubmit = (e) => {
+    e.preventDefault();
+    const username = this.usernameRef.current.value;
+    const password = this.passwordRef.current.value;
+    console.log({ username, password });
+  };
+
+  render() {
+    return (
+      <>
+        <h1>This is App.jsx</h1>
+        <form onSubmit={this.handleSubmit}>
+          <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            ref={this.usernameRef}
+          /><br/>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            ref={this.passwordRef}
+          /><br/>
+          <button type="submit">Login</button>
+        </form>
+      </>
+    );
+  }
+}
+
+export default App;
+
+==========================================================================================================================
+4.write a react js app to implement uncontrolled form by using functional based components.
+
+
+App.jsx
+--------
+import React, { useRef } from 'react';
+
+function App() {
+  const usernameRef = useRef(null);
+  const passwordRef = useRef(null);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const username = usernameRef.current.value;
+    const password = passwordRef.current.value;
+    console.log({ username, password });
+  };
+
+  return (
+    <>
+      <h1>This is App.jsx</h1>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          ref={usernameRef}
+        /><br/>
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          ref={passwordRef}
+        /><br/>
+        <button type="submit">Login</button>
+      </form>
+    </>
+  );
+}
+
+export default App;
+=============================================================================================================================
+1. Inline CSS
+===============
+You apply styles directly to elements using the style prop.
+
+Characteristics:
+----------------
+1.Styles are passed as a JavaScript object
+2.CamelCase is used instead of kebab-case (backgroundColor instead of background-color)
+3.Good for dynamic styles, but not ideal for large or reusable styles
+
+
+
+2. Global CSS (global.css)
+============================
+A standard CSS file applied to your whole app.
+
+Characteristics:
+------------------
+1.Affects the entire application
+2.Simple and traditional, but can cause style conflicts in large apps
+3.Use for base styles, resets, or third-party styles
+
+
+
+ 3. CSS Modules (filename.module.css)
+======================================
+A scoped and modular way to write CSS, preventing class name conflicts.
+
+Characteristics:
+-----------------
+1.Class names are scoped locally (e.g. transformed into unique names)
+2.Prevents style conflicts between components
+3.Recommended for component-level styling
+
+
+
+Method	          Scope	            Pros	                                Cons
+=======================================================================================================================
+Inline CSS	Component	Dynamic, easy for small styles	        Hard to manage, no pseudo-selectors
+Global CSS	Entire App	Simple, familiar	                Risk of conflicts
+CSS Modules	Local (Scoped)	Avoids conflicts, reusable styles	Slightly more setup required
+=======================================================================================================================
+write a react js app to implement form and css.
+
+
+Required Files
+==============
+1.index.html
+2.main.jsx
+3.App.jsx
+4.global.css
+5.fbcform.module.css
+
+1.index.html
+=============
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+main.jsx
+========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './global.css'
+
+createRoot(document.getElementById('root')).render(
+  
+    <App/>
+ 
+)
+
+App.jsx
+========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './global.css'
+
+createRoot(document.getElementById('root')).render(
+  
+    <App/>
+ 
+)
+
+global.css
+===========
+*{
+    margin:0px;
+    padding:0px;
+    box-sizing: border-box;
+}
+body{
+    font-family: sans-serif;
+    
+}
+
+fbcform.module.css
+==================
+#formblock{
+    width: 100%;
+    height: 100vh;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+#formblock >h1{
+    font-size: 44px;
+    margin-bottom: 45px;
+
+}
+form{
+    width: 280px;
+    height: 320px;
+    box-shadow: 0px 0px 10px 0px black;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+input{
+    height: 35px;
+    padding: 0px 20px;
+}
+button{
+    height: 45px;
+    padding: 0px 20px;
+    background-color: green;
+  
+}
+======================================================================================================================
+Required field validation for username and password
+Password length validation (e.g. minimum 6 characters)
+Error messages displayed under the relevant input fields
+Prevent form submission if validation fails
+
+
+write a react js app to implement controlled form by using functional based component form validation.
+
+index.html
+------------
+
+main.jsx
+----------
+
+App.jsx
+---------
+import React, { useState } from 'react';
+
+function App() {
+  const [form, setForm] = useState({
+    username: '',
+    password: ''
+  });
+
+  const [errors, setErrors] = useState({});
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+
+    // Clear error message on input change
+    setErrors({
+      ...errors,
+      [e.target.name]: ''
+    });
+  };
+
+  const validate = () => {
+    const newErrors = {};
+
+    if (!form.username.trim()) {
+      newErrors.username = 'Username is required';
+    }
+
+    if (!form.password) {
+      newErrors.password = 'Password is required';
+    } else if (form.password.length < 6) {
+      newErrors.password = 'Password must be at least 6 characters';
+    }
+
+    return newErrors;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    console.log('Form Submitted:', form);
+    // Optionally reset form
+    setForm({ username: '', password: '' });
+  };
+
+  return (
+    <>
+      <h1>This is App.jsx</h1>
+      <form onSubmit={handleSubmit} noValidate>
+        <input
+          type="text"
+          name="username"
+          placeholder="Username"
+          value={form.username}
+          onChange={handleChange}
+        />
+        {errors.username && <p style={{ color: 'red' }}>{errors.username}</p>}
+        <br />
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+        />
+        {errors.password && <p style={{ color: 'red' }}>{errors.password}</p>}
+        <br />
+
+        <button type="submit">Login</button>
+      </form>
+    </>
+  );
+}
+
+export default App;
+==========================================================================================================================

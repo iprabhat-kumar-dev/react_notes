@@ -1,0 +1,347 @@
+State in React
+===============
+1.state is a predefine object used to store the data.
+2.this state object in class component is by default where as in functional component we have to create explicitly with the  help of hooks concept.
+3.state object is mutable object.
+4.state can be modified based on user actions.
+
+state in class based component
+-------------------------------
+in CBC state is default created with the help of constructor.
+
+syntax:    class App extends React.Component{
+                constructor(){
+                        super();
+                        this.state={
+
+                        }
+                }
+                //OR\\
+                state={
+
+                }
+                render(){
+                        return(
+                                //JSX
+                        )
+                }
+}
+
+- for updating the state value in class component we have a built-in method called as "this.setState({})".
+- state object in class component can accept only object or null.
+
+state object in functional component:
+=====================================
+1.by default function component is a "stateless" untill version 16.8.
+2.after v16.8 react introduced hooks concept in which "useState()" hook makes functional component as "statefull" component.
+
+3.useState() :- it is a hook nothing but a function used to store/isolate the data inside functional component.
+
+syntax:-  const [state , setState] = React.useState(initilValue);
+                        state - it will store intitialValue
+                        setState - it is method to update the state.
+
+
+index.html
+=========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+main.jsx
+========
+// main.jsx
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import Fbs from './state/Fbs.jsx'; // ✅ correctly named and cleaned path
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+ 
+   <Fbs />
+  
+);
+
+Cbs.jsx
+=======
+import { Component } from "react";
+
+class Cbs extends Component
+{
+
+    state={
+       name:"raju" 
+    }
+    nameChange=()=>{
+        this.setState({name:"venkatraju"})
+    }
+    render()
+    {
+        console.log(this);
+        return(
+            <>
+              <h1>welcome to class based state</h1>
+              <h2>{this.state.name}</h2>
+              <button onClick={this.nameChange}>Change Name</button>
+            </>
+        )
+    }
+
+}
+export default Cbs;
+
+Fbs.jsx
+=======
+import React from "react";
+
+function Fbs()
+{
+    let[count,setCount]=React.useState(0);
+    console.log(count);
+   
+    let increment=()=>{
+        setCount(count+1);
+    }
+    let decrement=()=>{
+        setCount(count-1);
+    }
+    let reset=()=>{
+        setCount(0);
+    }
+    return(
+        <>
+         <h1>welcome to functional based state</h1>
+         <h1>{count}</h1>
+         <button onClick={increment}>Increase</button>
+         <button onClick={decrement}>Decrease</button>
+         <button onClick={reset}>Reset</button>
+        </>
+    )
+
+}
+export default Fbs;
+----------------------------------------------------------------------------------
+main.jsx
+========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import Fbc from './Fbc.jsx'
+import './index.css'
+
+createRoot(document.getElementById('root')).render(
+  
+    <Fbc />
+ 
+)
+
+index.html
+==========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+Fbc.jsx
+========
+import React, { useState } from "react";
+function Fbc()
+{
+    
+    let state=useState("dhoni","virat");
+     console.log(state);
+
+    return(
+       <>
+        
+       </>
+    )
+}
+export default Fbc;
+-----------------------------------------------------------------------------------------
+import React from "react";
+function Fbc()
+{
+    let[state,setState]=React.useState("Anusha");
+    console.log(state);
+
+    let changeName=()=>{
+        setState("virat");
+    }
+    
+    return(
+       <>
+        <h1>{state}</h1>
+        <button onClick={changeName}>Change Name</button>
+       </>
+    )
+}
+export default Fbc;
+----------------------------------------------------------------------------------------
+import React from "react";
+const Fbc=()=>
+{
+    let[state,setState]=React.useState("mahesh");
+    console.log(state);
+
+    let changeName=()=>{
+        setState("suresh");
+    }
+    
+    return(
+       <>
+        <h1>{state}</h1>
+        <button onClick={changeName}>Change Name</button>
+       </>
+    )
+}
+export default Fbc;
+
+----------------------------------------------------------------------------------------
+import React from "react";
+function Fbc()
+{
+    let[count,setCount]=React.useState(0);
+    console.log(count);
+
+    let increment=()=>{
+        setCount(count+1);
+    }
+    let decrement=()=>{
+        setCount(count-1);
+    }
+    let reset=()=>{
+        setCount(0);
+    }
+    
+    return(
+       <React.Fragment>
+        <h1>{count}</h1>
+
+        <button onClick={increment}>Increase</button>
+        <button onClick={decrement}>Decrease</button>
+        <button onClick={reset}>Reset</button>
+        
+       </React.Fragment>
+    )
+}
+export default Fbc;
+------------------------------------------------------------------------------------------------
+import { Component } from "react";
+
+class Fbc extends Component {
+  state = {
+    name: "raju"
+  };
+
+  // ✅ Arrow function so it auto-binds
+  changeName = () => {
+    this.setState({ name: "Ranga" });
+  };
+
+  render() {
+    console.log(this);
+    return (
+      <>
+        <h1>class level state - {this.state.name}</h1>
+        <button onClick={this.changeName}>Change Name</button>
+      </>
+    );
+  }
+}
+
+export default Fbc;
+---------------------------------------------------------------------------------------------------
+import React, { Component } from "react";
+
+class Fbc extends Component {
+  constructor() {
+    super();
+    this.state = {
+      count: 0
+    };
+  }
+
+  increment = () => {
+    this.setState({ count: this.state.count + 1 });
+  };
+
+  decrement = () => {
+    this.setState({ count: this.state.count - 1 });
+  };
+
+  reset = () => {
+    this.setState({ count: 0 });
+  };
+
+  render() {
+    console.log(this.state.count);
+
+    return (
+      <React.Fragment>
+        <h1>{this.state.count}</h1>
+
+        <button onClick={this.increment}>Increase</button>
+        <button onClick={this.decrement}>Decrease</button>
+        <button onClick={this.reset}>Reset</button>
+      </React.Fragment>
+    );
+  }
+}
+
+export default Fbc;
+-------------------------------------------------------------------------------------------------
+React Fragmentation
+====================
+Term	         Meaning
+====             =========
+Fragment	A way to group multiple elements
+Syntax	        <></>-----------------------------------empty fragment-------- cannot use key prop — so not ideal in .map()
+               <React.Fragment> </React.Fragment>------named fragment---- Supports props like key, so it works in .map() iterations
+             
+Output	        Does not render extra DOM elements
+
+
+<React.Fragment>
+        <h1>{this.state.count}</h1>
+
+        <button onClick={this.increment}>Increase</button>
+        <button onClick={this.decrement}>Decrease</button>
+        <button onClick={this.reset}>Reset</button>
+ </React.Fragment>
+
+<>
+        <h1>{this.state.count}</h1>
+
+        <button onClick={this.increment}>Increase</button>
+        <button onClick={this.decrement}>Decrease</button>
+        <button onClick={this.reset}>Reset</button>
+ </>
+=========================================================================================================================
+comments 
+========
+1.comments in html---------------<!--  comments  to be done -->
+2.comments in css---------------- /* comments  to be done */
+3.comments in javascript--------- 1.single line comments----------- //
+                                  2.Multiple line comments--------- /* comments to be done */
+4.comments in react js----------- 1.single line comments----------- //
+                                  2.Multiple line comments--------- {/* comments to be done */}
+==========================================================================================================================

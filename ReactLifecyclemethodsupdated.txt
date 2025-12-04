@@ -1,0 +1,350 @@
+Note: Lifecycle methods can be possible in class based components only.
+
+1. Mounting Phase
+==================
+Methods called when a component is being created and inserted into the DOM.
+
+1.constructor()
+-----------------
+Initializes component state and binds methods.
+
+2.render()
+------------
+Returns the JSX to render the UI.
+
+3.getDerivedStateFromProps(props, state)
+-----------------------------------------
+Updates state based on props before rendering (static method).
+
+4.componentDidMount()
+-----------------------
+Invoked once after the component is mounted; good for API calls.
+
+
+2. Updating Phase
+==================
+Methods called when the component is re-rendered due to state or props changes.
+
+1.getDerivedStateFromProps(props, state)
+--------------------------------------
+(Also used in updating) Updates state when props change.
+
+2.shouldComponentUpdate(nextProps, nextState)
+----------------------------------------------
+Determines whether the component should re-render.
+
+3.render()
+----------
+Called again to render updated UI.
+
+4.getSnapshotBeforeUpdate(prevProps, prevState)
+------------------------------------------------
+Captures information (like scroll position) before the DOM updates.
+
+5.componentDidUpdate(prevProps, prevState, snapshot)
+-----------------------------------------------------------
+Invoked after the component’s updates are flushed to the DOM.
+
+3. Unmounting Phase
+=====================
+Methods called just before a component is removed from the DOM.
+
+componentWillUnmount()
+------------------------
+Cleanup tasks like clearing timers or unsubscribing from listeners.
+
+
+1.write a React js app to implement life cycle methods on Mounting Phase.
+
+
+index.html
+==========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+main.jsx
+========
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+createRoot(document.getElementById('root')).render(
+  
+    <App/>
+ 
+)
+
+
+App.jsx
+========
+import React, { Component } from 'react';
+import Mounting from './Mounting';
+
+class App extends Component {
+  
+  render() {
+    
+    return (
+      <>
+        <h1>App.jsx welcome</h1>
+        <Mounting username="giri"/>
+        
+      </>
+    );
+  }
+}
+
+export default App;
+
+Mounting.jsx
+============
+import React, { Component, Fragment } from 'react';
+
+class Mounting extends Component {
+  constructor() {
+    console.log("constructor called");
+    super();
+    this.state = {
+      username: "praveen",
+      users: []
+    };
+  }
+
+  /* static getDerivedStateFromProps(props, state) {
+    return {
+      username: props.username
+    };
+  } */
+
+  componentDidMount() {
+    // this.setState({username:"Nagaramulu"})
+    /* setTimeout(()=>{
+      this.setState({username:"Nagaramulu"})
+    },5000) */
+    window.fetch("http://api.github.com/users")
+      .then(res => res.json().then(data => {
+        // console.log(data)
+        this.setState({ users: data })
+      }))
+      .catch(err => console.log(err))
+  }
+
+  render() {
+    console.log("render method called");
+    return (
+      <>
+        <h1>welcome</h1>
+        <h1>{this.state.username}</h1>
+        {
+          this.state.users.map((user, i) => (
+            <Fragment key={i}>
+              <img src={user.avatar_url} alt={user.login} />
+            </Fragment>
+          ))
+        }
+      </>
+    );
+  }
+}
+
+export default Mounting;
+------------------------------------------------------------------------------------------------------------------------
+2.write a react js app to implement Updating phase lifecycle methods
+
+index.html
+==========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+main.jsx
+=========
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx'; // Make sure this path is correct
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  
+    <App />
+ 
+);
+
+
+App.jsx
+========
+
+import React, { Component } from 'react'
+
+ class App extends Component {
+  constructor()
+  {
+    super()
+    this.state={
+      username:"Rahul"
+    }
+  }
+  componentDidMount()
+  {
+     setTimeout(()=>{
+      this.setState({username:"sachin"});
+     },3000)
+  }
+  shouldComponentUpdate()
+  {
+    return true;
+  }
+  render() {
+    return (
+      <>
+        Update phase
+        <hr/>
+        <h1>{this.state.username}</h1>
+      </>
+    )
+  }
+}
+export default App 
+------------------------------------------------------------------------------------------------------------
+App.jsx
+========
+
+import React, { Component } from 'react'
+
+ class App extends Component {
+  constructor()
+  {
+    super()
+    this.state={
+      count:0
+    }
+  }
+  handleClick=_=>{
+    this.setState({count :this.state.count+1})
+  }
+  getSnapshotBeforeUpdate(props,state)
+  {
+    console.log("previous state value is "+state.count)
+    return null
+  }
+  componentDidUpdate(props,state)
+  {
+    console.log("current state value is "+this.state.count)
+  }
+  render() {
+    return (
+      <>
+        Update phase
+        <hr/>
+        <h1>{this.state.count}</h1>
+        <button onClick={this.handleClick}>Click</button>
+      </>
+    )
+  }
+}
+export default App 
+--------------------------------------------------------------------------------------------------------------------
+3.write a react js app to implement unmounting phase.
+
+index.html
+==========
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+
+main.jsx
+=========
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx'; // Make sure this path is correct
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  
+    <App />
+ 
+);
+
+
+App.jsx
+========
+import React, { Component } from 'react'
+import Childtoremove from './Childtoremove';
+
+class App extends Component {
+  state = {
+    display: true
+  }
+
+  removeChild = () => {
+    this.setState({ display: false });
+  }
+
+  render() {
+    let comp;
+    if (this.state.display) {
+      comp = <Childtoremove />;
+    }
+
+    return (
+      <>
+        <h1>Heading tag component</h1>
+        <button onClick={this.removeChild}>Remove Child component</button>
+        {comp}
+      </>
+    )
+  }
+}
+
+export default App;
+
+Childtoremove.jsx
+=================
+import React, { Component } from 'react'
+
+class Childtoremove extends Component {
+  render() {
+    return (
+      <>
+        <h2>I am the Child Component</h2>
+      </>
+    )
+  }
+}
+
+export default Childtoremove;
+------------------------------------------------------------------------------------------------------------------------

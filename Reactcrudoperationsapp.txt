@@ -1,0 +1,238 @@
+CRUD operations
+================
+
+HTTP 
+====
+1.HTTP stands for Hyper text transfer protocol.
+2.HTTP is the primary protocol for transmission of information between client and server across the internet.
+3.POST , GET , PUT , DELETE are the methods of http.
+4.GET: This method is used to read the data from the server.
+5.POST: This method is used to create new data into the server(API's).
+6.PUT: This method is used to update the existing data based on particular id value.
+7.DELETE: This method is used to delete the data.
+
+
+    
+
+Axios
+======
+1.Axios is a javascript library which should be installed in react app.
+2.axios library is faster than the existing methods.
+3.Axios is a js library that allows developers to make  HTTP request/response to a server to fetch data.
+4.It is used in web devlopement to interact with server with the help of http methods.
+5.axios is having http methods such as GET , POST , PUT , DELETE.
+6.axios is a promise based http request.
+7.to install axios library use following CLI,
+        - npm install axios
+
+
+
+
+write a react js app to implement crud operations by using Axios.
+
+
+Required Files
+--------------
+1.index.html (Bydefault)
+2.main.jsx  (Bydefault)
+3.App.jsx
+4.Empinsert.jsx
+5.Empupdate.jsx
+6.Empdelete.jsx
+7.Empretrive.jsx
+
+8.db.json
+
+
+App.jsx
+========
+import React, { useState } from 'react';
+import Empinsert from './Empinsert';
+import Empupdate from './Empupdate';
+import Empdelete from './Empdelete';
+import Empretrive from './Empretrive';
+
+function App() {
+  const [page, setPage] = useState('');
+
+  return (
+    <div style={{ padding: '20px' }}>
+      <h2>welcome to crud operations</h2>
+      <div style={{ display: 'flex', gap: '20px' }}>
+        <div onClick={() => setPage('insert')}>insert<br />--------</div>
+        <div onClick={() => setPage('delete')}>delete<br />--------</div>
+        <div onClick={() => setPage('update')}>update<br />--------</div>
+        <div onClick={() => setPage('retrive')}>retrive<br />--------</div>
+      </div>
+
+      {page === 'insert' && <Empinsert />}
+      {page === 'update' && <Empupdate />}
+      {page === 'delete' && <Empdelete />}
+      {page === 'retrive' && <Empretrive />}
+    </div>
+  );
+}
+
+export default App;
+
+
+Empinsert.jsx
+==============
+import React, { useState } from 'react';
+import axios from 'axios';
+
+function Empinsert() {
+  const [emp, setEmp] = useState({ empno: '', empname: '', empsal: '' });
+
+  const insertEmp = async () => {
+    await axios.post('http://localhost:3001/employees', emp);
+    alert('Inserted successfully!');
+    setEmp({ empno: '', empname: '', empsal: '' });
+  };
+
+  return (
+    <div style={{ color: 'red' }}>
+      <h3>Empinsert.jsx</h3>
+      <input placeholder="empno" value={emp.empno} onChange={(e) => setEmp({ ...emp, empno: e.target.value })} /><br />
+      <input placeholder="empname" value={emp.empname} onChange={(e) => setEmp({ ...emp, empname: e.target.value })} /><br />
+      <input placeholder="empsal" value={emp.empsal} onChange={(e) => setEmp({ ...emp, empsal: e.target.value })} /><br />
+      <button onClick={insertEmp}>Insert</button>
+    </div>
+  );
+}
+
+export default Empinsert;
+
+
+Empupdate.jsx
+=============
+import React, { useState } from 'react';
+import axios from 'axios';
+
+function Empupdate() {
+  const [emp, setEmp] = useState({ empno: '', empname: '', empsal: '' });
+
+  const updateEmp = async () => {
+    await axios.put(`http://localhost:3001/employees/${emp.empno}`, emp);
+    alert('Updated successfully!');
+  };
+
+  return (
+    <div style={{ color: 'red' }}>
+      <h3>Empupdate.jsx</h3>
+      <input placeholder="empno" value={emp.empno} onChange={(e) => setEmp({ ...emp, empno: e.target.value })} /><br />
+      <input placeholder="empname" value={emp.empname} onChange={(e) => setEmp({ ...emp, empname: e.target.value })} /><br />
+      <input placeholder="empsal" value={emp.empsal} onChange={(e) => setEmp({ ...emp, empsal: e.target.value })} /><br />
+      <button onClick={updateEmp}>Update</button>
+    </div>
+  );
+}
+
+export default Empupdate;
+
+
+
+Empdelete.jsx
+=============
+import React, { useState } from 'react';
+import axios from 'axios';
+
+function Empdelete() {
+  const [empno, setEmpno] = useState('');
+
+  const deleteEmp = async () => {
+    await axios.delete(`http://localhost:3001/employees/${empno}`);
+    alert('Deleted successfully!');
+    setEmpno('');
+  };
+
+  return (
+    <div style={{ color: 'blue' }}>
+      <h3>Empdelete.jsx</h3>
+      <input placeholder="empno" value={empno} onChange={(e) => setEmpno(e.target.value)} /><br />
+      <button onClick={deleteEmp}>Delete</button>
+    </div>
+  );
+}
+
+export default Empdelete;
+
+
+Empretrive.jsx
+==============
+import React, { useState } from 'react';
+import axios from 'axios';
+
+function Empretrive() {
+  const [empno, setEmpno] = useState('');
+  const [emp, setEmp] = useState(null);
+
+  const retriveEmp = async () => {
+    const res = await axios.get(`http://localhost:3001/employees/${empno}`);
+    setEmp(res.data);
+  };
+
+  return (
+    <div style={{ color: 'blue' }}>
+      <h3>Empretrive.jsx</h3>
+      <input placeholder="empno" value={empno} onChange={(e) => setEmpno(e.target.value)} /><br />
+      <button onClick={retriveEmp}>Retrive</button>
+
+      {emp && (
+        <div style={{ color: 'purple', border: '1px solid purple', padding: '10px', marginTop: '10px' }}>
+          <h4>Emp Details</h4>
+          <p>empno: {emp.empno}</p>
+          <p>empname: {emp.empname}</p>
+          <p>empsal: {emp.empsal}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default Empretrive;
+
+
+db.json
+=======
+{
+  "employees": [
+    {
+      "id": "123",
+      "empno": "123",
+      "empname": "Pavitra",
+      "empsal": "345.67"
+    }
+  ]
+}
+
+Note : db.json we have to create above src
+======================================================================================
+Terminal : npm install json-server -g
+
+This pc---c folder---bhavadeesh react-----routing app------db.json(cmd)
+
+C:\bhavadeeshreact\routingapp>json-server --watch db.json --port 3001
+
+
+
+Endpoints:
+http://localhost:3001/employees
+
+
+
+GET	http://localhost:3001/employees	        Get all employees
+GET	http://localhost:3001/employees/123	Get employee with ID 123
+POST	http://localhost:3001/employees	        Insert new employee
+PUT	http://localhost:3001/employees/123	Update employee 123
+DELETE	http://localhost:3001/employees/123	Delete employee 123
+
+
+{
+  "id": "456",
+  "empno": "456",
+  "empname": "Ravi Kumar",
+  "empsal": "800.00"
+}
+==================================================================================================
+
